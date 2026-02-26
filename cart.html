@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart – MahasriGugan Fabric</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#E9EBE7;--bg2:#DFE2DA;--card:#fff;--accent:#3B524A;--accent2:#889174;--accent3:#7D7F67;--text:#1a1a1a;--muted:#6b7a6a;--border:#c8ccc4;--red:#e05a2b;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;}
+    /* NAV */
+    nav{background:var(--accent);padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#E9EBE7;text-decoration:none;}
+    .nav-logo span{color:var(--accent2);}
+    .nav-links{display:flex;gap:1rem;align-items:center;}
+    .nav-links a{color:rgba(233,235,231,.7);font-size:.8rem;font-weight:700;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;}
+    .nav-links a:hover{color:#E9EBE7;}
+    .nav-links a.active{color:#E9EBE7;border-bottom:2px solid var(--accent2);padding-bottom:2px;}
+    /* PAGE */
+    .page{max-width:1100px;margin:0 auto;padding:3rem 2rem;}
+    .page-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--text);margin-bottom:.3rem;}
+    .page-sub{color:var(--muted);font-size:.88rem;margin-bottom:2.5rem;}
+    /* CART LAYOUT */
+    .cart-layout{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start;}
+    /* CART ITEMS */
+    .cart-items{display:flex;flex-direction:column;gap:1rem;}
+    .cart-empty{background:var(--card);border:1px solid var(--border);padding:4rem;text-align:center;}
+    .cart-empty .empty-icon{font-size:3rem;margin-bottom:1rem;}
+    .cart-empty p{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.5rem;}
+    .cart-empty small{color:var(--muted);font-size:.85rem;}
+    .cart-item{background:var(--card);border:1px solid var(--border);padding:1.2rem;display:grid;grid-template-columns:80px 1fr auto;gap:1.2rem;align-items:center;}
+    .item-img{width:80px;height:80px;object-fit:cover;border:1px solid var(--border);}
+    .item-name{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.3rem;}
+    .item-cat{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin-bottom:.6rem;}
+    .item-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--accent);}
+    .item-price span{font-size:.72rem;color:var(--muted);font-family:'Syne',sans-serif;font-weight:400;}
+    .qty-ctrl{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;}
+    .qty-btn{width:28px;height:28px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+    .qty-btn:hover{background:var(--accent);color:#E9EBE7;border-color:var(--accent);}
+    .qty-num{font-weight:700;font-size:.9rem;min-width:24px;text-align:center;}
+    .item-right{display:flex;flex-direction:column;align-items:flex-end;gap:.8rem;}
+    .item-total{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--accent);}
+    .remove-btn{background:none;border:none;color:var(--muted);font-size:.75rem;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.08em;transition:color .2s;}
+    .remove-btn:hover{color:var(--red);}
+    /* SUMMARY */
+    .cart-summary{background:var(--card);border:1px solid var(--border);padding:1.5rem;position:sticky;top:1rem;}
+    .summary-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+    .summary-row{display:flex;justify-content:space-between;margin-bottom:.8rem;font-size:.88rem;color:var(--muted);}
+    .summary-row.total{border-top:1px solid var(--border);padding-top:.8rem;margin-top:.8rem;font-size:1rem;font-weight:700;color:var(--text);}
+    .summary-row.total span:last-child{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--accent);}
+    .checkout-btn{width:100%;padding:1rem;background:var(--accent);border:none;color:#E9EBE7;font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:1.2rem;}
+    .checkout-btn:hover{background:var(--accent3);}
+    .checkout-btn:disabled{opacity:.5;cursor:not-allowed;}
+    .continue-btn{width:100%;padding:.7rem;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:.6rem;text-align:center;text-decoration:none;display:block;}
+    .continue-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .promo-wrap{display:flex;gap:.5rem;margin-top:1rem;}
+    .promo-input{flex:1;padding:.7rem;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:'Syne',sans-serif;font-size:.85rem;outline:none;}
+    .promo-input:focus{border-color:var(--accent);}
+    .promo-btn{padding:.7rem 1rem;background:var(--accent);border:none;color:#E9EBE7;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;}
+    /* TOAST */
+    .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--accent);color:#E9EBE7;padding:1rem 2rem;font-weight:700;font-size:.88rem;z-index:9999;display:none;white-space:nowrap;}
+    .toast.show{display:block;}
+    @media(max-width:768px){.cart-layout{grid-template-columns:1fr;}.cart-item{grid-template-columns:60px 1fr;}.item-right{flex-direction:row;align-items:center;grid-column:1/-1;justify-content:space-between;}nav{padding:1rem 1.5rem;}.page{padding:2rem 1rem;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    Mahasri<span>Gugan</span>
+  </a>
+
+  <ul class="nav-links">
+   
+
+    <!-- NEW LINKS -->
+     <li><a href="index.html">🛒 Home</a></li>
+    <li><a href="cart.html">🛒 Cart</a></li>
+    <li><a href="orders.html">📦 My Orders</a></li>
+  </ul>
+
+  <div class="nav-cta" id="navCta">
+    <a href="tel:+919943098543" class="btn btn-outline">📞 Call Us</a>
+    <button class="btn btn-outline" onclick="openAuth('signin')">Sign In</button>
+    <button class="btn btn-primary" onclick="openAuth('signup')">Sign Up</button>
+  </div>
+</nav>
+
+<div class="page">
+  <h1 class="page-title">Shopping Cart 🛒</h1>
+  <p class="page-sub" id="cartSubtitle">Loading your cart...</p>
+
+  <div class="cart-layout">
+    <div class="cart-items" id="cartItems"></div>
+    <div>
+      <div class="cart-summary">
+        <div class="summary-title">Order Summary</div>
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="shipping">₹0</span></div>
+        <div class="summary-row"><span>GST (5%)</span><span id="gst">₹0</span></div>
+        <div class="summary-row total"><span>Total</span><span id="grandTotal">₹0</span></div>
+        <div class="promo-wrap">
+          <input class="promo-input" placeholder="Promo code" id="promoInput"/>
+          <button class="promo-btn" onclick="applyPromo()">Apply</button>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Proceed to Checkout →</button>
+        <a href="mahasrigugan-fabric-v2.html" class="continue-btn">← Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+  function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function updateQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    saveCart(); renderCart();
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(c => c.id !== id);
+    saveCart(); renderCart();
+    showToast('🗑️ Item removed from cart');
+  }
+
+  function calcTotals() {
+    const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const shipping = subtotal > 5000 ? 0 : 299;
+    const gst = Math.round(subtotal * 0.05);
+    const total = subtotal + shipping + gst;
+    return { subtotal, shipping, gst, total };
+  }
+
+  function applyPromo() {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    if (code === 'FABRIC10') showToast('✅ Promo applied! 10% off');
+    else showToast('❌ Invalid promo code');
+  }
+
+  function checkout() {
+    const user = JSON.parse(localStorage.getItem('mg_current') || 'null');
+    if (!user) { showToast('⚠️ Please sign in to checkout!'); return; }
+    const addr = JSON.parse(localStorage.getItem('mg_addresses') || '[]');
+    if (addr.length === 0) {
+      showToast('⚠️ Please add a delivery address first!');
+      setTimeout(() => window.location.href = 'address.html', 1500);
+      return;
+    }
+    const orders = JSON.parse(localStorage.getItem('mg_orders') || '[]');
+    const { subtotal, shipping, gst, total } = calcTotals();
+    const order = {
+      id: 'ORD' + Date.now(),
+      user: user.email,
+      items: [...cart],
+      address: addr.find(a => a.default) || addr[0],
+      subtotal, shipping, gst, total,
+      status: 'confirmed',
+      date: new Date().toISOString(),
+      timeline: [
+        { status: 'Order Placed', time: new Date().toISOString(), done: true },
+        { status: 'Processing', time: '', done: false },
+        { status: 'Shipped', time: '', done: false },
+        { status: 'Out for Delivery', time: '', done: false },
+        { status: 'Delivered', time: '', done: false },
+      ]
+    };
+    orders.push(order);
+    localStorage.setItem('mg_orders', JSON.stringify(orders));
+    cart = [];
+    saveCart();
+    showToast('✅ Order placed successfully!');
+    setTimeout(() => window.location.href = 'orders.html', 1500);
+  }
+
+  function renderCart() {
+    const itemsEl = document.getElementById('cartItems');
+    const { subtotal, shipping, gst, total } = calcTotals();
+
+    document.getElementById('subtotal').textContent = '₹' + subtotal.toLocaleString();
+    document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : '₹' + shipping;
+    document.getElementById('gst').textContent = '₹' + gst.toLocaleString();
+    document.getElementById('grandTotal').textContent = '₹' + total.toLocaleString();
+    document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+    if (cart.length === 0) {
+      document.getElementById('cartSubtitle').textContent = 'Your cart is empty';
+      itemsEl.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty!</p><small>Browse our fabric catalog and add products to cart.</small><br><br><a href="fabric.html" style="display:inline-block;margin-top:1rem;padding:.8rem 2rem;background:var(--accent);color:#E9EBE7;text-decoration:none;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;">Browse Catalog →</a></div>`;
+      return;
+    }
+
+    document.getElementById('cartSubtitle').textContent = `${cart.reduce((s,c)=>s+c.qty,0)} item(s) in your cart`;
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div style="grid-column:1/-1;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <div style="flex:1;min-width:180px;">
+            <div class="item-cat">${item.category || ''}</div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">₹${item.price} <span>/ ${item.unit || 'meter'}</span></div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+              <span style="font-size:.75rem;color:var(--muted);margin-left:.5rem;">${item.unit || 'meter'}s</span>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-total">₹${(item.price * item.qty).toLocaleString()}</div>
+            <button class="remove-btn" onclick="removeItem(${item.id})">✕ Remove</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MahasriGugan Fabric – Stock Lots at Wholesale Prices</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#E9EBE7;--bg2:#DFE2DA;--card:#fff;--accent:#3B524A;--accent2:#889174;--accent3:#7D7F67;--text:#1a1a1a;--muted:#6b7a6a;--border:#c8ccc4;}
+    *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;}
+    nav{position:fixed;top:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(233,235,231,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent2);}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;}
+    .nav-links a{color:var(--muted);font-size:0.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:color .2s;}
+    .nav-links a:hover{color:var(--accent);}
+    .nav-cta{display:flex;gap:.8rem;}
+    .btn{padding:.6rem 1.4rem;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;border:none;}
+    .btn-primary{background:var(--accent);color:#E9EBE7;}.btn-primary:hover{background:var(--accent3);}
+    .btn-outline{background:transparent;border:1.5px solid var(--accent);color:var(--accent);}.btn-outline:hover{background:var(--accent);color:#E9EBE7;}
+    .marquee-wrap{background:var(--accent);padding:.7rem 0;overflow:hidden;white-space:nowrap;margin-top:72px;}
+    .marquee-track{display:inline-block;animation:marquee 25s linear infinite;}
+    .marquee-track span{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E9EBE7;margin:0 2rem;}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .hero{min-height:100vh;display:flex;align-items:center;padding:0 4rem;position:relative;overflow:hidden;background:var(--bg);}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 75% 50%,rgba(59,82,74,.08) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 20% 70%,rgba(136,145,116,.06) 0%,transparent 50%);}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,82,74,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,82,74,.04) 1px,transparent 1px);background-size:60px 60px;}
+    .hero-content{position:relative;z-index:2;max-width:680px;animation:fadeUp 1s ease both;}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(59,82,74,.08);border:1px solid rgba(59,82,74,.2);padding:.4rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:1.5rem;color:var(--text);}
+    .hero-title em{font-style:italic;color:var(--accent);}
+    .hero-sub{font-size:1rem;color:var(--muted);line-height:1.7;max-width:500px;margin-bottom:2.5rem;}
+    .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+    .hero-stats{position:absolute;right:4rem;bottom:8rem;display:flex;flex-direction:column;gap:2rem;animation:fadeUp 1s .4s ease both;opacity:0;animation-fill-mode:forwards;}
+    .hero-stat{text-align:right;border-right:2px solid var(--accent2);padding-right:1.2rem;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--accent);line-height:1;}
+    .stat-lbl{font-size:.68rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:.2rem;}
+    section{padding:6rem 4rem;}
+    .section-label{font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);margin-bottom:.6rem;}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--text);margin-bottom:1rem;}
+    #products{background:var(--bg2);}
+    .products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem;}
+    .filter-tabs{display:flex;gap:.4rem;flex-wrap:wrap;}
+    .filter-btn{padding:.4rem 1rem;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:all .2s;}
+    .filter-btn:hover,.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#E9EBE7;}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+    .product-card{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:transform .3s,box-shadow .3s;}
+    .product-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(59,82,74,.12);}
+    .product-img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .4s;}
+    .product-card:hover .product-img{transform:scale(1.05);}
+    .product-img-wrap{overflow:hidden;position:relative;}
+    .product-badge{position:absolute;top:1rem;left:1rem;padding:.25rem .7rem;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+    .badge-green{background:var(--accent);color:#E9EBE7;}.badge-orange{background:#e05a2b;color:white;}
+    .product-info{padding:1.2rem;}
+    .product-cat{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:.4rem;}
+    .product-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.8rem;line-height:1.3;}
+    .product-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem;}
+    .product-price{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--accent);}
+    .product-price span{font-size:.75rem;color:var(--muted);font-family:'Syne',sans-serif;font-weight:400;}
+    .product-qty{font-size:.75rem;color:var(--muted);text-align:right;}
+    .product-qty strong{display:block;color:var(--text);font-size:.85rem;}
+    .inquire-btn{width:100%;padding:.7rem;background:var(--accent);border:none;color:#E9EBE7;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+    .inquire-btn:hover{background:var(--accent3);}
+    #about{background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    .about-img-wrap{position:relative;}
+    .about-img{width:100%;height:480px;object-fit:cover;display:block;}
+    .about-years{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--accent);color:#E9EBE7;padding:2rem;text-align:center;min-width:130px;}
+    .about-years-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;line-height:1;}
+    .about-years-lbl{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:.3rem;opacity:.8;}
+    .about-features{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+    .about-feature{display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--bg2);border:1px solid var(--border);}
+    .feature-icon{font-size:1.5rem;flex-shrink:0;}
+    .feature-title{font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:.2rem;}
+    .feature-desc{font-size:.82rem;color:var(--muted);line-height:1.5;}
+    #contact{background:var(--accent);}
+    #contact .section-label{color:var(--accent2);}#contact .section-title{color:#E9EBE7;}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;}
+    .contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+    .contact-item{display:flex;gap:1rem;align-items:flex-start;}
+    .contact-icon{width:44px;height:44px;background:rgba(233,235,231,.1);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+    .contact-lbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:.2rem;}
+    .contact-val{font-size:.95rem;color:#E9EBE7;font-weight:600;}
+    .contact-form{display:flex;flex-direction:column;gap:1rem;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .form-group{display:flex;flex-direction:column;gap:.4rem;}
+    .form-group label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(233,235,231,.6);}
+    .form-group input,.form-group textarea,.form-group select{padding:.85rem 1rem;background:rgba(233,235,231,.08);border:1px solid rgba(233,235,231,.2);color:#E9EBE7;font-family:'Syne',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(233,235,231,.35);}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent2);}
+    .form-group textarea{resize:vertical;min-height:100px;}
+    .form-group select option{background:var(--accent);}
+    .submit-btn{padding:1rem;background:#E9EBE7;border:none;color:var(--accent);font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:.5rem;}
+    .submit-btn:hover{background:var(--accent2);color:#E9EBE7;}
+    footer{background:#1a1f1a;color:rgba(233,235,231,.6);padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#E9EBE7;}
+    .footer-logo span{color:var(--accent2);}
+    footer p{font-size:.78rem;}
+    .wa-float{position:fixed;bottom:2rem;right:2rem;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:999;text-decoration:none;transition:transform .2s;animation:pulse 2s infinite;}
+    .wa-float:hover{transform:scale(1.1);}
+    @keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 30px rgba(37,211,102,.7)}}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(26,31,26,.7);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+    .modal-overlay.open{display:flex;}
+    .modal{background:var(--card);padding:2.5rem;width:100%;max-width:480px;margin:1rem;position:relative;animation:fadeUp .3s ease;}
+    .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);}
+    .modal h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:.3rem;color:var(--text);}
+    .modal p{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;}
+    .modal .form-group{margin-bottom:1rem;}
+    .modal .form-group label{color:var(--muted);}
+    .modal .form-group input,.modal .form-group textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);}
+    .modal .form-group input:focus,.modal .form-group textarea:focus{border-color:var(--accent);}
+    .modal .submit-btn{width:100%;background:var(--accent);color:#E9EBE7;}
+    .modal .submit-btn:hover{background:var(--accent3);}
+    .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--accent);color:#E9EBE7;padding:1rem 2rem;font-weight:700;font-size:.88rem;z-index:9999;display:none;white-space:nowrap;}
+    .toast.show{display:block;}
+    /* AUTH MODAL */
+    .auth-tabs{display:flex;margin-bottom:1.5rem;border:1px solid var(--border);}
+    .auth-tab{flex:1;padding:.8rem;background:transparent;border:none;color:var(--muted);font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+    .auth-tab.active{background:var(--accent);color:#E9EBE7;}
+    .auth-modal .form-group{margin-bottom:1rem;}
+    .auth-modal .form-group label{color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+    .auth-modal .form-group input{background:var(--bg);border:1px solid var(--border);color:var(--text);width:100%;padding:.85rem 1rem;font-family:'Syne',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;}
+    .auth-modal .form-group input:focus{border-color:var(--accent);}
+    .auth-submit{width:100%;padding:1rem;background:var(--accent);border:none;color:#E9EBE7;font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:.5rem;}
+    .auth-submit:hover{background:var(--accent3);}
+    .auth-switch{text-align:center;margin-top:1rem;font-size:.82rem;color:var(--muted);}
+    .auth-switch button{background:none;border:none;color:var(--accent);font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;}
+    .auth-error{background:rgba(224,90,43,.1);border:1px solid #e05a2b;color:#e05a2b;padding:.7rem 1rem;font-size:.82rem;margin-bottom:1rem;}
+    .nav-user{font-size:.82rem;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:.8rem;}
+    .nav-user button{background:none;border:1.5px solid var(--border);color:var(--muted);font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;padding:.4rem .9rem;cursor:pointer;transition:all .2s;}
+    .nav-user button:hover{border-color:var(--accent);color:var(--accent);}
+    .form-row-auth{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+    /* PRODUCT ACTION BUTTONS */
+.product-actions{
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  margin-top:.8rem;
+}
+
+.add-cart-btn{
+  width:100%;
+  padding:.7rem;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  font-family:'Syne',sans-serif;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.add-cart-btn:hover{
+  background:var(--accent3);
+}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:900px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}.hero{padding:5rem 1.5rem 3rem;}.hero-stats{display:none;}section{padding:4rem 1.5rem;}#about{grid-template-columns:1fr;gap:3rem;}.contact-grid{grid-template-columns:1fr;gap:2rem;}footer{padding:1.5rem;text-align:center;justify-content:center;}.form-row{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    Mahasri<span>Gugan</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#products">Catalog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+
+    <!-- NEW LINKS -->
+    <li><a href="cart.html">🛒 Cart</a></li>
+    <li><a href="orders.html">📦 My Orders</a></li>
+  </ul>
+
+  <div class="nav-cta" id="navCta">
+    <a href="tel:+919943098543" class="btn btn-outline">📞 Call Us</a>
+    <button class="btn btn-outline" onclick="openAuth('signin')">Sign In</button>
+    <button class="btn btn-primary" onclick="openAuth('signup')">Sign Up</button>
+  </div>
+</nav>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Cotton Fabrics</span><span>·</span><span>Polyester Stock Lots</span><span>·</span><span>Silk Blend</span><span>·</span><span>Denim Bulk</span><span>·</span><span>Printed Fabrics</span><span>·</span><span>Export Surplus</span><span>·</span><span>Factory Seconds</span><span>·</span><span>Linen & Lace</span><span>·</span><span>Cotton Fabrics</span><span>·</span><span>Polyester Stock Lots</span><span>·</span><span>Silk Blend</span><span>·</span><span>Denim Bulk</span><span>·</span><span>Printed Fabrics</span><span>·</span><span>Export Surplus</span><span>·</span><span>Factory Seconds</span><span>·</span><span>Linen & Lace</span><span>·</span>
+  </div>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🧵 Coimbatore's #1 Fabric Stock Lot Supplier</div>
+    <h1 class="hero-title">Premium <em>Fabric</em><br>Stock Lots at<br>Wholesale Prices</h1>
+    <p class="hero-sub">Quality Fabrics. Bulk Stock. Best Prices. — Direct sourcing from factories. Wide variety of stock lot fabrics for wholesale buyers across India and worldwide.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">Browse Catalog</a>
+      <a href="#contact" class="btn btn-outline">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="stat-num">500+</div><div class="stat-lbl">Fabric Varieties</div></div>
+    <div class="hero-stat"><div class="stat-num">50K+</div><div class="stat-lbl">Meters in Stock</div></div>
+    <div class="hero-stat"><div class="stat-num">200+</div><div class="stat-lbl">Happy Buyers</div></div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label">Our Stock Lot Catalog</div>
+      <h2 class="section-title">Available Fabrics</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('cotton',this)">Cotton</button>
+      <button class="filter-btn" onclick="filterProducts('polyester',this)">Polyester</button>
+      <button class="filter-btn" onclick="filterProducts('denim',this)">Denim</button>
+      <button class="filter-btn" onclick="filterProducts('printed',this)">Printed</button>
+      <button class="filter-btn" onclick="filterProducts('silk',this)">Silk</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section id="about">
+  <div class="about-img-wrap">
+    <img src="img9.png" alt="Fabric Factory" class="about-img"/>
+    <div class="about-years"><div class="about-years-num">5+</div><div class="about-years-lbl">Years in Business</div></div>
+  </div>
+  <div>
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">Coimbatore's Trusted Fabric Partner</h2>
+    <p style="color:var(--muted);line-height:1.7;margin-bottom:1.5rem;">Based in Coimbatore, Tamil Nadu — the heart of India's textile industry — MahasriGugan Fabric specializes in high-quality stock lot fabrics for wholesale buyers. We connect you directly to factory surplus, export seconds, and bulk inventory at unbeatable prices.</p>
+    <div class="about-features">
+      <div class="about-feature"><div class="feature-icon">🏭</div><div><div class="feature-title">Direct Factory Sourcing</div><div class="feature-desc">Sourced directly from mills with no middlemen, ensuring best prices.</div></div></div>
+      <div class="about-feature"><div class="feature-icon">📦</div><div><div class="feature-title">Bulk Ready Stock</div><div class="feature-desc">Large quantities available for immediate dispatch across India.</div></div></div>
+      <div class="about-feature"><div class="feature-icon">✅</div><div><div class="feature-title">Quality Checked</div><div class="feature-desc">Every lot is inspected and verified before listing.</div></div></div>
+      <div class="about-feature"><div class="feature-icon">🚚</div><div><div class="feature-title">Fast Delivery</div><div class="feature-desc">Pan-India shipping with reliable logistics partners.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Request a Quote</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-lbl">Phone / WhatsApp</div><div class="contact-val">+91 9943098543</div></div></div>
+      <div class="contact-item"><div class="contact-icon">📧</div><div><div class="contact-lbl">Email</div><div class="contact-val">msri95931@gmail.com</div></div></div>
+      <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-lbl">Location</div><div class="contact-val">Coimbatore, Tamil Nadu, India</div></div></div>
+      <div class="contact-item"><div class="contact-icon">⏰</div><div><div class="contact-lbl">Business Hours</div><div class="contact-val">Mon–Sat: 9AM – 7PM IST</div></div></div>
+      <a href="https://wa.me/919943098543" target="_blank" class="btn btn-outline" style="border-color:rgba(233,235,231,.4);color:#E9EBE7;margin-top:1rem;text-align:center;">💬 Chat on WhatsApp</a>
+    </div>
+    <form class="contact-form" onsubmit="handleContact(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name *</label><input type="text" required placeholder="Full name" id="cName"/></div>
+        <div class="form-group"><label>Phone *</label><input type="tel" required placeholder="+91 XXXXX XXXXX" id="cPhone"/></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" id="cEmail"/></div>
+      <div class="form-group"><label>Fabric Type</label>
+        <select id="cFabric"><option value="">Select fabric type</option><option>Cotton</option><option>Polyester</option><option>Denim</option><option>Printed</option><option>Silk</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Quantity Required</label><input type="text" placeholder="e.g. 500 meters" id="cQty"/></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your requirements..." id="cMsg"></textarea></div>
+      <button type="submit" class="submit-btn">Send Inquiry →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Mahasri<span>Gugan</span> Fabric</div>
+  <p>© 2026 MahasriGugan Fabric. All rights reserved. | Coimbatore, Tamil Nadu</p>
+  <p>📞 +91 9943098543</p>
+</footer>
+
+<a href="https://wa.me/919943098543" target="_blank" class="wa-float">💬</a>
+
+<div class="modal-overlay" id="inquiryModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Product Inquiry</h3>
+    <p id="modalProduct">Inquiry for selected product</p>
+    <form onsubmit="handleInquiry(event)">
+      <div class="form-group"><label>Your Name *</label><input type="text" required placeholder="Full name" id="iName"/></div>
+      <div class="form-group"><label>WhatsApp Number *</label><input type="tel" required placeholder="+91 XXXXX XXXXX" id="iPhone"/></div>
+      <div class="form-group"><label>Quantity Required *</label><input type="text" required placeholder="e.g. 500 meters" id="iQty"/></div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Any specific requirements..." id="iMsg" style="min-height:80px;"></textarea></div>
+      <button type="submit" class="submit-btn">Send Inquiry →</button>
+    </form>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal auth-modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--text);">Mahasri<span style="color:var(--accent2);">Gugan</span></div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="signinTab" onclick="switchTab('signin')">Sign In</button>
+      <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="authError" class="auth-error" style="display:none;"></div>
+
+    <!-- SIGN IN -->
+    <form id="signinForm" onsubmit="handleSignIn(event)">
+      <div class="form-group"><label>Email Address</label><input type="email" id="siEmail" required placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="siPass" required placeholder="••••••••"/></div>
+      <button type="submit" class="auth-submit">Sign In →</button>
+      <p class="auth-switch">Don't have an account? <button type="button" onclick="switchTab('signup')">Sign Up</button></p>
+    </form>
+
+    <!-- SIGN UP -->
+    <form id="signupForm" style="display:none;" onsubmit="handleSignUp(event)">
+      <div class="form-row-auth">
+        <div class="form-group"><label>First Name *</label><input type="text" id="suFirst" required placeholder="First name"/></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" id="suLast" required placeholder="Last name"/></div>
+      </div>
+      <div class="form-group"><label>Email Address *</label><input type="email" id="suEmail" required placeholder="your@email.com"/></div>
+      <div class="form-group"><label>Phone / WhatsApp *</label><input type="tel" id="suPhone" required placeholder="+91 XXXXX XXXXX"/></div>
+      <div class="form-group"><label>Password *</label><input type="password" id="suPass" required placeholder="Create a strong password"/></div>
+      <button type="submit" class="auth-submit">Create Account →</button>
+      <p class="auth-switch">Already have an account? <button type="button" onclick="switchTab('signin')">Sign In</button></p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products=[
+  {
+    id:1,
+    name:'Premium Cotton Shirting Fabric',
+    category:'cotton',
+    type:'Plain Weave',
+    price:85,
+    unit:'meter',
+    qty:3500,
+    qunit:'m',
+    badge:'New Arrival',
+    badgeType:'green',
+    img:'img1.png'
+  },
+  {
+    id:2,
+    name:'Polyester Satin Stock Lot',
+    category:'polyester',
+    type:'Satin Finish',
+    price:65,
+    unit:'meter',
+    qty:2000,
+    qunit:'m',
+    badge:'Limited Stock',
+    badgeType:'orange',
+    img:'img2.png'
+  },
+  {
+    id:3,
+    name:'Raw Denim Bulk Lot',
+    category:'denim',
+    type:'10 oz Denim',
+    price:145,
+    unit:'meter',
+    qty:1200,
+    qunit:'m',
+    badge:'New Stock',
+    badgeType:'green',
+    img:'img3.png'
+  },
+  {
+    id:4,
+    name:'Floral Printed Cotton Voile',
+    category:'printed',
+    type:'Floral Print',
+    price:95,
+    unit:'meter',
+    qty:4800,
+    qunit:'m',
+    badge:'Hot Deal',
+    badgeType:'orange',
+    img:'img4.png'
+  },
+  {
+    id:5,
+    name:'Terry Towel Export Surplus',
+    category:'cotton',
+    type:'Terry',
+    price:110,
+    unit:'kg',
+    qty:800,
+    qunit:'kg',
+    badge:'Export Surplus',
+    badgeType:'green',
+    img:'img5.png'
+  },
+  {
+    id:6,
+    name:'Georgette Fabric Stock Lot',
+    category:'polyester',
+    type:'Georgette',
+    price:55,
+    unit:'meter',
+    qty:5000,
+    qunit:'m',
+    badge:'Clearance',
+    badgeType:'orange',
+    img:'imge.png'
+  },
+  {
+    id:7,
+    name:'Pure Silk Dupion Fabric',
+    category:'silk',
+    type:'Dupion Silk',
+    price:320,
+    unit:'meter',
+    qty:600,
+    qunit:'m',
+    badge:'Premium',
+    badgeType:'green',
+    img:'img7.png'
+  },
+  {
+    id:8,
+    name:'Geometric Print Polyester',
+    category:'printed',
+    type:'Digital Print',
+    price:78,
+    unit:'meter',
+    qty:3200,
+    qunit:'m',
+    badge:'New Arrival',
+    badgeType:'green',
+    img:'img8.png'
+  },
+  {
+    id:9,
+    name:'Stretch Denim Fabric',
+    category:'denim',
+    type:'Stretch 2% Lycra',
+    price:165,
+    unit:'meter',
+    qty:900,
+    qunit:'m',
+    badge:'Limited Stock',
+    badgeType:'orange',
+    img:'img1.png'   // reuse img1 or add img9 if you have
+  }
+];
+
+
+function renderProducts(filter){
+  const grid=document.getElementById('productsGrid');
+
+  const filtered=
+    filter==='all'
+      ? products
+      : products.filter(p=>p.category===filter);
+
+  grid.innerHTML=filtered.map(p=>`
+    <div class="product-card">
+
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" class="product-img"/>
+        <span class="product-badge badge-${p.badgeType}">
+          ${p.badge}
+        </span>
+      </div>
+
+      <div class="product-info">
+
+        <div class="product-cat">
+          ${p.category} · ${p.type}
+        </div>
+
+        <h3 class="product-name">${p.name}</h3>
+
+        <div class="product-meta">
+          <div class="product-price">
+            ₹${p.price} <span>/ ${p.unit}</span>
+          </div>
+
+          <div class="product-qty">
+            <strong>${p.qty.toLocaleString()} ${p.qunit}</strong>
+            Available
+          </div>
+        </div>
+
+        <!-- ✅ BUTTONS ADDED -->
+        <div class="product-actions">
+
+          <button class="add-cart-btn"
+            onclick="addToCart(
+              '${p.name}',
+              ${p.price},
+              '${p.img}'
+            )">
+            🛒 Add to Cart
+          </button>
+
+          <button class="inquire-btn"
+            onclick="openModal('${p.name}')">
+            Inquiry
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+  `).join('');
+}
+
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function openModal(name){
+  document.getElementById('modalProduct').textContent='Inquiry for: '+name;
+  document.getElementById('inquiryModal').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('inquiryModal').classList.remove('open');
+}
+
+document.getElementById('inquiryModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function handleInquiry(e){
+  e.preventDefault();
+  showToast('✅ Inquiry sent! We will contact you within 24 hours.');
+  closeModal();
+  ['iName','iPhone','iQty','iMsg'].forEach(id=>document.getElementById(id).value='');
+}
+
+function handleContact(e){
+  e.preventDefault();
+  showToast('✅ Message sent! We will get back to you soon.');
+  ['cName','cPhone','cEmail','cFabric','cQty','cMsg'].forEach(id=>document.getElementById(id).value='');
+}
+
+renderProducts('all');
+
+// ── AUTH ──────────────────────────────────────────────────────────────────────
+let users = JSON.parse(localStorage.getItem('mg_users') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('mg_current') || 'null');
+
+function updateNavbar() {
+  const cta = document.getElementById('navCta');
+  if (currentUser) {
+    cta.innerHTML = `
+      <a href="tel:+919943098543" class="btn btn-outline">📞 Call Us</a>
+      <div class="nav-user">
+        👋 ${currentUser.first_name}
+        <button onclick="handleLogout()">Logout</button>
+      </div>`;
+  } else {
+    cta.innerHTML = `
+      <a href="tel:+919943098543" class="btn btn-outline">📞 Call Us</a>
+      <button class="btn btn-outline" onclick="openAuth('signin')">Sign In</button>
+      <button class="btn btn-primary" onclick="openAuth('signup')">Sign Up</button>`;
+  }
+}
+
+function openAuth(tab) {
+  document.getElementById('authModal').classList.add('open');
+  switchTab(tab);
+  document.getElementById('authError').style.display = 'none';
+}
+
+function closeAuth() {
+  document.getElementById('authModal').classList.remove('open');
+}
+
+document.getElementById('authModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAuth();
+});
+
+function switchTab(tab) {
+  document.getElementById('signinForm').style.display = tab === 'signin' ? 'block' : 'none';
+  document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+  document.getElementById('signinTab').classList.toggle('active', tab === 'signin');
+  document.getElementById('signupTab').classList.toggle('active', tab === 'signup');
+  document.getElementById('authError').style.display = 'none';
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById('authError');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function handleSignIn(e) {
+  e.preventDefault();
+  const email = document.getElementById('siEmail').value.trim();
+  const pass = document.getElementById('siPass').value;
+  const user = users.find(u => u.email === email && u.password === pass);
+  if (!user) { showAuthError('Invalid email or password!'); return; }
+  currentUser = user;
+  localStorage.setItem('mg_current', JSON.stringify(user));
+  closeAuth();
+  updateNavbar();
+  showToast(`✅ Welcome back, ${user.first_name}!`);
+}
+
+function handleSignUp(e) {
+  e.preventDefault();
+  const email = document.getElementById('suEmail').value.trim();
+  if (users.find(u => u.email === email)) { showAuthError('Email already registered!'); return; }
+  const user = {
+    first_name: document.getElementById('suFirst').value.trim(),
+    last_name: document.getElementById('suLast').value.trim(),
+    email,
+    phone: document.getElementById('suPhone').value.trim(),
+    password: document.getElementById('suPass').value,
+  };
+  users.push(user);
+  localStorage.setItem('mg_users', JSON.stringify(users));
+  currentUser = user;
+  localStorage.setItem('mg_current', JSON.stringify(user));
+  closeAuth();
+  updateNavbar();
+  showToast(`✅ Account created! Welcome, ${user.first_name}!`);
+}
+
+function handleLogout() {
+  currentUser = null;
+  localStorage.removeItem('mg_current');
+  updateNavbar();
+  showToast('👋 Logged out successfully!');
+}
+
+updateNavbar();
+</script>
+<script>
+function addToCart(name, price, image){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  cart.push({
+    id: Date.now(),
+    name,
+    price,
+    image,
+    qty:1
+  });
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart 🛒");
+}
+</script>
+</body>
+</html>

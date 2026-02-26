@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delivery Address – MahasriGugan Fabric</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#E9EBE7;--bg2:#DFE2DA;--card:#fff;--accent:#3B524A;--accent2:#889174;--accent3:#7D7F67;--text:#1a1a1a;--muted:#6b7a6a;--border:#c8ccc4;--red:#e05a2b;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;}
+    nav{background:var(--accent);padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#E9EBE7;text-decoration:none;}
+    .nav-logo span{color:var(--accent2);}
+    .nav-links{display:flex;gap:1rem;align-items:center;}
+    .nav-links a{color:rgba(233,235,231,.7);font-size:.8rem;font-weight:700;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;}
+    .nav-links a:hover{color:#E9EBE7;}
+    .nav-links a.active{color:#E9EBE7;border-bottom:2px solid var(--accent2);padding-bottom:2px;}
+    .page{max-width:900px;margin:0 auto;padding:3rem 2rem;}
+    .page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+    .page-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--text);margin-bottom:.3rem;}
+    .page-sub{color:var(--muted);font-size:.88rem;}
+    .add-btn{padding:.7rem 1.5rem;background:var(--accent);border:none;color:#E9EBE7;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+    .add-btn:hover{background:var(--accent3);}
+    /* ADDRESS CARDS */
+    .addresses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-bottom:2rem;}
+    .addr-card{background:var(--card);border:1px solid var(--border);padding:1.5rem;position:relative;transition:border-color .2s;}
+    .addr-card.default-card{border-color:var(--accent);border-width:2px;}
+    .addr-type{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);margin-bottom:.5rem;}
+    .addr-name{font-weight:700;font-size:1rem;color:var(--text);margin-bottom:.3rem;}
+    .addr-line{font-size:.85rem;color:var(--muted);line-height:1.6;}
+    .addr-phone{font-size:.85rem;color:var(--text);font-weight:600;margin-top:.5rem;}
+    .default-badge{position:absolute;top:1rem;right:1rem;background:var(--accent);color:#E9EBE7;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;}
+    .addr-actions{display:flex;gap:.6rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
+    .addr-btn{padding:.35rem .8rem;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .2s;border:1px solid var(--border);background:transparent;color:var(--muted);}
+    .addr-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .addr-btn.danger:hover{border-color:var(--red);color:var(--red);}
+    .addr-btn.set-default{background:var(--accent);border-color:var(--accent);color:#E9EBE7;}
+    /* FORM */
+    .form-section{background:var(--card);border:1px solid var(--accent);padding:2rem;margin-bottom:2rem;animation:fadeUp .3s ease;}
+    .form-title{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:1.5rem;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;}
+    .form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;}
+    .form-group.full{grid-column:1/-1;}
+    .form-group label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+    .form-group input,.form-group select{padding:.85rem 1rem;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:'Syne',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;}
+    .form-group input:focus,.form-group select:focus{border-color:var(--accent);}
+    .form-group select option{background:white;}
+    .form-footer{display:flex;gap:.8rem;justify-content:flex-end;padding-top:1rem;border-top:1px solid var(--border);}
+    .save-btn{padding:.8rem 2rem;background:var(--accent);border:none;color:#E9EBE7;font-family:'Syne',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+    .save-btn:hover{background:var(--accent3);}
+    .cancel-btn{padding:.8rem 1.5rem;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;}
+    .cancel-btn:hover{border-color:var(--text);color:var(--text);}
+    .empty-addr{background:var(--card);border:1px solid var(--border);padding:4rem;text-align:center;}
+    .empty-addr .ei{font-size:3rem;margin-bottom:1rem;}
+    .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--accent);color:#E9EBE7;padding:1rem 2rem;font-weight:700;font-size:.88rem;z-index:9999;display:none;}
+    .toast.show{display:block;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr;}.form-group.full{grid-column:1;}nav{padding:1rem 1.5rem;}.page{padding:2rem 1rem;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    Mahasri<span>Gugan</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#products">Catalog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+
+    <!-- NEW LINKS -->
+    <li><a href="cart.html">🛒 Cart</a></li>
+    <li><a href="orders.html">📦 My Orders</a></li>
+  </ul>
+
+  <div class="nav-cta" id="navCta">
+    <a href="tel:+919943098543" class="btn btn-outline">📞 Call Us</a>
+    <button class="btn btn-outline" onclick="openAuth('signin')">Sign In</button>
+    <button class="btn btn-primary" onclick="openAuth('signup')">Sign Up</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Delivery Addresses 📍</h1>
+      <p class="page-sub">Manage your saved delivery addresses</p>
+    </div>
+    <button class="add-btn" onclick="showForm()">+ Add New Address</button>
+  </div>
+
+  <div id="formSection" style="display:none;" class="form-section">
+    <div class="form-title" id="formTitle">➕ Add New Address</div>
+    <form onsubmit="saveAddress(event)">
+      <div class="form-grid">
+        <div class="form-group"><label>Address Label *</label>
+          <select id="aType">
+            <option value="Home">🏠 Home</option>
+            <option value="Office">🏢 Office</option>
+            <option value="Warehouse">🏭 Warehouse</option>
+            <option value="Other">📍 Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Full Name *</label><input type="text" id="aName" required placeholder="Recipient name"/></div>
+        <div class="form-group"><label>Phone *</label><input type="tel" id="aPhone" required placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="form-group"><label>Pincode *</label><input type="text" id="aPincode" required placeholder="641001" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'')"/></div>
+        <div class="form-group full"><label>Address Line 1 *</label><input type="text" id="aLine1" required placeholder="House/Flat no., Building, Street"/></div>
+        <div class="form-group full"><label>Address Line 2</label><input type="text" id="aLine2" placeholder="Area, Locality, Landmark"/></div>
+        <div class="form-group"><label>City *</label><input type="text" id="aCity" required placeholder="Coimbatore"/></div>
+        <div class="form-group"><label>State *</label>
+          <select id="aState">
+            <option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Maharashtra</option><option>Gujarat</option><option>Rajasthan</option><option>Delhi</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button type="button" class="cancel-btn" onclick="hideForm()">Cancel</button>
+        <button type="submit" class="save-btn">💾 Save Address</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="addressList"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let addresses = JSON.parse(localStorage.getItem('mg_addresses') || '[]');
+  let editIndex = -1;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function showForm(idx = -1) {
+    editIndex = idx;
+    const form = document.getElementById('formSection');
+    form.style.display = 'block';
+    document.getElementById('formTitle').textContent = idx >= 0 ? '✏️ Edit Address' : '➕ Add New Address';
+    if (idx >= 0) {
+      const a = addresses[idx];
+      document.getElementById('aType').value = a.type;
+      document.getElementById('aName').value = a.name;
+      document.getElementById('aPhone').value = a.phone;
+      document.getElementById('aPincode').value = a.pincode;
+      document.getElementById('aLine1').value = a.line1;
+      document.getElementById('aLine2').value = a.line2 || '';
+      document.getElementById('aCity').value = a.city;
+      document.getElementById('aState').value = a.state;
+    } else {
+      ['aName','aPhone','aPincode','aLine1','aLine2'].forEach(id => document.getElementById(id).value = '');
+    }
+    form.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function hideForm() {
+    document.getElementById('formSection').style.display = 'none';
+    editIndex = -1;
+  }
+
+  function saveAddress(e) {
+    e.preventDefault();
+    const addr = {
+      type: document.getElementById('aType').value,
+      name: document.getElementById('aName').value,
+      phone: document.getElementById('aPhone').value,
+      pincode: document.getElementById('aPincode').value,
+      line1: document.getElementById('aLine1').value,
+      line2: document.getElementById('aLine2').value,
+      city: document.getElementById('aCity').value,
+      state: document.getElementById('aState').value,
+      default: editIndex >= 0 ? addresses[editIndex].default : addresses.length === 0,
+    };
+    if (editIndex >= 0) addresses[editIndex] = addr;
+    else addresses.push(addr);
+    localStorage.setItem('mg_addresses', JSON.stringify(addresses));
+    hideForm();
+    renderAddresses();
+    showToast(editIndex >= 0 ? '✅ Address updated!' : '✅ Address saved!');
+  }
+
+  function deleteAddress(idx) {
+    if (!confirm('Delete this address?')) return;
+    addresses.splice(idx, 1);
+    if (addresses.length > 0 && !addresses.find(a => a.default)) addresses[0].default = true;
+    localStorage.setItem('mg_addresses', JSON.stringify(addresses));
+    renderAddresses();
+    showToast('🗑️ Address deleted');
+  }
+
+  function setDefault(idx) {
+    addresses.forEach((a, i) => a.default = i === idx);
+    localStorage.setItem('mg_addresses', JSON.stringify(addresses));
+    renderAddresses();
+    showToast('✅ Default address updated!');
+  }
+
+  function renderAddresses() {
+    const el = document.getElementById('addressList');
+    if (addresses.length === 0) {
+      el.innerHTML = `<div class="empty-addr"><div class="ei">📍</div><p style="font-weight:700;font-size:1rem;margin-bottom:.5rem;">No addresses saved!</p><small style="color:var(--muted);">Add a delivery address to proceed with checkout.</small></div>`;
+      return;
+    }
+    el.innerHTML = `<div class="addresses-grid">${addresses.map((a, i) => `
+      <div class="addr-card ${a.default ? 'default-card' : ''}">
+        ${a.default ? '<div class="default-badge">✅ Default</div>' : ''}
+        <div class="addr-type">${a.type === 'Home' ? '🏠' : a.type === 'Office' ? '🏢' : a.type === 'Warehouse' ? '🏭' : '📍'} ${a.type}</div>
+        <div class="addr-name">${a.name}</div>
+        <div class="addr-line">${a.line1}${a.line2 ? ', ' + a.line2 : ''}<br/>${a.city}, ${a.state} – ${a.pincode}</div>
+        <div class="addr-phone">📞 ${a.phone}</div>
+        <div class="addr-actions">
+          <button class="addr-btn" onclick="showForm(${i})">✏️ Edit</button>
+          ${!a.default ? `<button class="addr-btn set-default" onclick="setDefault(${i})">Set Default</button>` : ''}
+          <button class="addr-btn danger" onclick="deleteAddress(${i})">🗑️</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  renderAddresses();
+</script>
+</body>
+</html>
